@@ -1,0 +1,8 @@
+Conversation history:
+{conversation_history}
+
+Current user request:
+{user_request}
+
+Attachments:
+{attachment_context}
