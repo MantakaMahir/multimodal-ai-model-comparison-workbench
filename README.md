@@ -12,26 +12,26 @@ Compare OpenAI, Gemini, and Ollama models side by side with multimodal inputs, s
 
 ```mermaid
 flowchart LR
-    U[User Browser] --> N[Next.js Frontend]
-    N -->|SSE proxy| C[/app/api/chat]
-    N -->|REST| B[FastAPI Backend]
+    U["User Browser"] --> N["Next.js Frontend"]
+    N -->|SSE proxy| C["Next.js API Route /api/chat"]
+    N -->|REST| B["FastAPI Backend"]
     C --> B
 
-    B --> PB[Prompt Builder]
-    B --> MM[Multimodal Processor]
-    B --> RAG[Attachment Context Retriever]
-    B --> TM[Thread Memory Manager]
+    B --> PB["Prompt Builder"]
+    B --> MM["Multimodal Processor"]
+    B --> RAG["Attachment Context Retriever"]
+    B --> TM["Thread Memory Manager"]
 
-    B --> OAI[OpenAI Adapter]
-    B --> GEM[Gemini Adapter]
-    B --> OLL[Ollama Adapter]
+    B --> OAI["OpenAI Adapter"]
+    B --> GEM["Gemini Adapter"]
+    B --> OLL["Ollama Adapter"]
 
-    OAI --> OpenAI[(OpenAI API)]
-    GEM --> Gemini[(Gemini API)]
-    OLL --> Ollama[(Local Ollama)]
+    OAI --> OpenAI[("OpenAI API")]
+    GEM --> Gemini[("Gemini API")]
+    OLL --> Ollama[("Local Ollama")]
 
-    TM --> FS[(JSON Thread Store)]
-    PB --> P[/prompts/*.txt]
+    TM --> FS[("JSON Thread Store")]
+    PB --> P["prompts/*.txt"]
 ```
 
 ## Technical Stack
